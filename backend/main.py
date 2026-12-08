@@ -1,5 +1,6 @@
+from contextlib import asynccontextmanager
 from fastapi import HTTPException, FastAPI, Depends
-from auth import install_auth 
+from auth import install_auth, initialize_auth_database 
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import text, inspect
@@ -15,16 +16,26 @@ from database import get_db, engine
 # FASTAPI BACKEND
 # ==========================================
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Run all database initialization before accepting requests."""
+    add_pipeline_stage_column()
+    create_sales_workflow_schema()
+    create_project_cost_analysis_schema()
+    initialize_auth_database()
+    yield
+
+
 app = FastAPI(
     title="KeeRa Business Analytics",
     description="Business Profitability and Intelligence Platform",
-    version="2.1.0"
+    version="2.1.0",
+    lifespan=lifespan,
 )
 # ==========================================
 # SALES PIPELINE + ENQUIRY APPROVAL MIGRATION
 # ==========================================
 
-@app.on_event("startup")
 def add_pipeline_stage_column():
     inspector = inspect(engine)
 
@@ -1216,7 +1227,6 @@ def delete_enquiry(
 # 14. END-TO-END SALES WORKFLOW: NEGOTIATION, QUOTATION AND DEAL CLOSING
 # =====================================================================
 
-@app.on_event("startup")
 def create_sales_workflow_schema():
     """Create only the new workflow structures and add missing nullable columns.
 
@@ -1669,7 +1679,6 @@ def create_keera_expense(data: dict, db: Session = Depends(get_db)):
 
 
 # Project cost analysis approvals (additive schema; existing records are preserved)
-@app.on_event("startup")
 def create_project_cost_analysis_schema():
     with engine.begin() as connection:
         connection.execute(text("""CREATE TABLE IF NOT EXISTS project_cost_analyses (
