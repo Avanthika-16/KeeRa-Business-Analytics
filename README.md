@@ -201,7 +201,7 @@ environment variable. The linked Neon project is:
 From the repository root, link the project and pull its environment variables:
 
 ```bash
-npx neon@latest init --agent codex --org-id org-purple-cherry-80384918 --project-id rough-sound-66645937 -y
+npx neon@latest link --org-id org-purple-cherry-80384918 --project-id rough-sound-66645937 --branch production -y
 ```
 
 The Neon CLI links the project and pulls `DATABASE_URL` (pooled) and
