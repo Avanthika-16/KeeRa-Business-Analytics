@@ -189,27 +189,33 @@ Install the required Python packages:
 pip install -r requirements.txt
 ```
 
-### 3. Database Configuration
+### 3. Database Configuration (Neon)
 
-Create a PostgreSQL database named:
+This project is configured to use Neon PostgreSQL through the `DATABASE_URL`
+environment variable. The linked Neon project is:
 
-```text
-profitability_db
+- Organization ID: `org-purple-cherry-80384918`
+- Project ID: `rough-sound-66645937`
+- Branch: `production`
+
+From the repository root, link the project and pull its environment variables:
+
+```bash
+npx neon@latest init --agent codex --org-id org-purple-cherry-80384918 --project-id rough-sound-66645937 -y
 ```
 
-Create a `.env` file inside the backend folder and configure:
+The Neon CLI links the project and pulls `DATABASE_URL` into a local
+`.env` or `.env.local` file. The backend loads these files automatically.
+If the CLI asks you to authenticate, complete Neon sign-in in your browser.
 
-```env
-DB_USER=postgres
-DB_PASSWORD=your_password
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=profitability_db
-```
+For manual setup, copy `backend/.env.example` to `backend/.env` and set
+`DATABASE_URL` to the connection string from the Neon Console. Use the pooled
+connection string for normal application traffic; use the direct connection
+string for migrations and administrative tasks.
 
-Replace the example password with your local PostgreSQL password.
-
-Never upload the `.env` file to GitHub.
+For deployment (Render, Railway, or another host), add `DATABASE_URL` and
+`JWT_SECRET` as backend environment variables. Do not commit real connection
+strings, passwords, or `.env` files to GitHub.
 
 ### 4. Start the Backend Server
 
