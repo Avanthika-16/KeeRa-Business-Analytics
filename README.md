@@ -204,14 +204,23 @@ From the repository root, link the project and pull its environment variables:
 npx neon@latest init --agent codex --org-id org-purple-cherry-80384918 --project-id rough-sound-66645937 -y
 ```
 
-The Neon CLI links the project and pulls `DATABASE_URL` into a local
-`.env` or `.env.local` file. The backend loads these files automatically.
-If the CLI asks you to authenticate, complete Neon sign-in in your browser.
+The Neon CLI links the project and pulls `DATABASE_URL` (pooled) and
+`DATABASE_URL_UNPOOLED` (direct) into a local `.env` or `.env.local` file.
+The backend automatically loads these files and uses `DATABASE_URL` for normal
+application traffic. If the CLI asks you to authenticate, complete Neon sign-in
+in your browser.
 
-For manual setup, copy `backend/.env.example` to `backend/.env` and set
-`DATABASE_URL` to the connection string from the Neon Console. Use the pooled
-connection string for normal application traffic; use the direct connection
-string for migrations and administrative tasks.
+The authentication module also requires a private `JWT_SECRET`. Generate one
+locally and add it to the same local env file:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+For manual setup, copy `backend/.env.example` to `backend/.env`, set
+`DATABASE_URL` to the pooled connection string from the Neon Console, and set
+`JWT_SECRET` to a newly generated random value. Use the direct connection
+string (`DATABASE_URL_UNPOOLED`) for migrations and administrative tasks.
 
 For deployment (Render, Railway, or another host), add `DATABASE_URL` and
 `JWT_SECRET` as backend environment variables. Do not commit real connection
