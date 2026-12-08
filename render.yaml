@@ -3,6 +3,7 @@ services:
     name: keera-business-analytics-api
     runtime: python
     plan: free
+    region: singapore
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
@@ -11,12 +12,6 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET
-        sync: false
+        generateValue: true
       - key: FRONTEND_ORIGINS
-        sync: false
-      - key: INITIAL_ADMIN_EMAIL
-        sync: false
-      - key: INITIAL_ADMIN_PASSWORD
-        sync: false
-      - key: INITIAL_ADMIN_NAME
-        value: KeeRa Administrator
+        value: http://localhost:5173
