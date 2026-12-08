@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+.public-page {
+  min-height: 100vh;
+  background: #090b16;
+  color: #f4f3ff;
+  font-family: 'DM Sans', sans-serif;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.public-background {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: #7546d8;
+  opacity: 0.12;
+  filter: blur(180px);
+  border-radius: 50%;
+  top: -250px;
+  right: -150px;
+  pointer-events: none;
+}
+
+.public-container {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.public-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 55px;
+}
+
+.public-logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a879ff, #6339c5);
+  color: white;
+}
+
+.public-brand h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  margin: 0;
+}
+
+.public-brand span {
+  color: #9c9bb0;
+  font-size: 12px;
+}
+
+.public-heading {
+  margin-bottom: 35px;
+  max-width: 700px;
+}
+
+.public-tag {
+  color: #b99aff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.public-heading h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 15px 0;
+}
+
+.public-heading h1 span {
+  color: #a982ff;
+}
+
+.public-heading p {
+  color: #aaa9bd;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.public-form-card {
+  background: #121524;
+  border: 1px solid #282b42;
+  border-radius: 20px;
+  padding: 38px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+}
+
+.form-heading {
+  margin-bottom: 30px;
+}
+
+.form-heading h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.form-heading p {
+  color: #9999ad;
+  font-size: 13px;
+}
+
+.form-section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  margin: 32px 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #292c41;
+  color: #c6adff;
+}
+
+.public-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.public-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.public-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.public-field label {
+  color: #d5d4e2;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.public-field input,
+.public-field select,
+.public-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0b0e1b;
+  border: 1px solid #30334b;
+  color: #f4f3ff;
+  border-radius: 9px;
+  padding: 13px 14px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.public-field input:focus,
+.public-field select:focus,
+.public-field textarea:focus {
+  border-color: #9870f0;
+  box-shadow: 0 0 0 3px rgba(152, 112, 240, 0.12);
+}
+
+.public-field input::placeholder,
+.public-field textarea::placeholder {
+  color: #696b82;
+}
+
+.public-field select option {
+  background: #121524;
+}
+
+.public-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.public-submit {
+  width: 100%;
+  margin-top: 30px;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  color: white;
+  font-weight: 700;
+  font-family: inherit;
+  font-size: 14px;
+  background: linear-gradient(135deg, #9869f4, #6840c8);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.public-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(125, 82, 220, 0.25);
+}
+
+.public-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.public-privacy {
+  text-align: center;
+  color: #77798f;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+.public-error {
+  background: rgba(220, 70, 90, 0.12);
+  color: #ff8799;
+  border: 1px solid rgba(220, 70, 90, 0.3);
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.public-success {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.success-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  background: rgba(60, 190, 130, 0.15);
+  color: #65e3a6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+}
+
+.public-success h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 28px;
+}
+
+.public-success p {
+  max-width: 500px;
+  margin: 15px auto;
+  color: #aaa9bd;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.public-footer {
+  text-align: center;
+  color: #77798f;
+  font-size: 11px;
+  margin-top: 35px;
+}
+
+@media (max-width: 600px) {
+  .public-page {
+    padding: 25px 14px;
+  }
+
+  .public-brand {
+    margin-bottom: 40px;
+  }
+
+  .public-form-card {
+    padding: 23px 17px;
+  }
+
+  .public-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .public-field.full-width {
+    grid-column: auto;
+  }
+
+  .public-heading h1 {
+    font-size: 34px;
+  }
+}
