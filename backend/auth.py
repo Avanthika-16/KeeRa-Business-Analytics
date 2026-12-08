@@ -308,6 +308,6 @@ async def authentication_middleware(request: Request, call_next):
 
 
 def install_auth(app) -> None:
+    """Install auth routes and middleware; database setup runs in app lifespan."""
     app.include_router(router)
     app.middleware("http")(authentication_middleware)
-    app.add_event_handler("startup", initialize_auth_database)
