@@ -1,13 +1,22 @@
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 from sqlalchemy.engine import URL
 
-# Load backend/.env for local development. Production platforms should inject
-# DATABASE_URL as an environment variable.
-load_dotenv()
+# Load local environment files from the repository root and backend folder.
+# Existing platform environment variables take precedence over files.
+BACKEND_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BACKEND_DIR.parent
+for env_file in (
+    PROJECT_ROOT / ".env.local",
+    PROJECT_ROOT / ".env",
+    BACKEND_DIR / ".env.local",
+    BACKEND_DIR / ".env",
+):
+    load_dotenv(env_file, override=False)
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
