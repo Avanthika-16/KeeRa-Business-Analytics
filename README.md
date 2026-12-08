@@ -2,17 +2,17 @@
 
 ### Business Intelligence & Profitability Analytics Platform
 
-KeeRa Business Analytics is a web-based business intelligence platform designed to help organizations monitor business performance, evaluate profitability, analyze costs, understand client performance, and make data-driven decisions.
-
-The platform transforms business data into meaningful insights through interactive dashboards, financial analytics, and intelligent business recommendations.
+A web-based Business Intelligence platform designed to help organizations monitor financial performance, analyze profitability, evaluate project performance, manage business costs, and make data-driven decisions.
 
 ---
 
-## Overview
+## Project Overview
 
-Businesses often struggle to understand their actual profitability across projects, clients, services, and regions. KeeRa Business Analytics addresses this challenge by bringing essential business performance indicators into a centralized analytical platform.
+KeeRa Business Analytics provides a centralized platform for analyzing business performance across multiple dimensions, including projects, clients, services, regions, sales, and operational expenses.
 
-It provides a structured view of revenue, expenses, profit margins, sales performance, and business opportunities, enabling better financial planning and strategic decision-making.
+The platform transforms business data into meaningful insights through interactive dashboards, financial analytics, profitability comparisons, and intelligent business recommendations.
+
+It aims to improve financial visibility, support strategic planning, and simplify business decision-making.
 
 ---
 
@@ -20,24 +20,27 @@ It provides a structured view of revenue, expenses, profit margins, sales perfor
 
 ### 1. Business Overview
 - Centralized business performance dashboard.
-- Revenue, cost, profit, and profit margin tracking.
-- Overall business performance summaries.
+- Total revenue tracking.
+- Overall cost and profit monitoring.
+- Profit margin analysis.
+- Business performance summaries.
 
 ### 2. Project Profitability
 - Individual project revenue analysis.
-- Project cost and profit calculations.
-- Profitability comparisons across projects.
+- Project-wise cost calculations.
+- Profit and margin comparisons.
 - Project performance monitoring.
 
 ### 3. Client Intelligence
-- Client-wise revenue and profitability analysis.
-- Client performance comparison.
+- Client-wise revenue analysis.
+- Client profitability comparisons.
 - Identification of high-value clients.
+- Client performance monitoring.
 
 ### 4. Service Performance
-- Service-wise business performance.
-- Revenue and profitability comparisons.
-- Analysis of service contributions.
+- Service-wise revenue analysis.
+- Profitability comparisons.
+- Service contribution analysis.
 
 ### 5. Sales Pipeline
 - Sales opportunity monitoring.
@@ -72,38 +75,36 @@ It provides a structured view of revenue, expenses, profit margins, sales perfor
 | Database | PostgreSQL |
 | ORM | SQLAlchemy |
 | API Architecture | REST API |
-| Frontend Styling | CSS |
+| Styling | CSS |
 | Version Control | Git & GitHub |
 
 ---
 
 ## System Architecture
 
-KeeRa Business Analytics follows a frontend-backend architecture.
-
 ```text
-          USER
-           |
-           v
-    REACT FRONTEND
-       (Vite)
-           |
-           v
-      REST APIs
-           |
-           v
-      FASTAPI
-       BACKEND
-           |
-           v
-      SQLALCHEMY
-           |
-           v
-      POSTGRESQL
-       DATABASE
+                 USER
+                   |
+                   v
+            REACT FRONTEND
+                 VITE
+                   |
+                   v
+              REST APIs
+                   |
+                   v
+              FASTAPI
+               BACKEND
+                   |
+                   v
+              SQLALCHEMY
+                   |
+                   v
+              POSTGRESQL
+                DATABASE
 ```
 
-The frontend communicates with the backend through REST APIs. The backend processes business data, interacts with PostgreSQL, and returns analytical results to the frontend.
+The frontend communicates with the backend through REST APIs. The backend processes business information, interacts with PostgreSQL, and provides analytical results to the frontend.
 
 ---
 
@@ -123,15 +124,218 @@ KeeRa-Business-Analytics/
 │   ├── src/
 │   │   ├── assets/
 │   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   │
+│   ├── package.json
+│   └── vite.config.js
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-## Application Access
+---
 
-Once the frontend and backend servers are running, access the application using the following local URLs:
+## Installation and Setup
 
-| Component | Local URL |
+### Prerequisites
+
+Install the following before running the project:
+
+- Python 3.10 or above
+- Node.js
+- npm
+- PostgreSQL
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Avanthika-16/KeeRa-Business-Analytics.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd KeeRa-Business-Analytics
+```
+
+### 2. Backend Setup
+
+Navigate to the backend folder:
+
+```bash
+cd backend
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the virtual environment on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install the required Python packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Database Configuration
+
+Create a PostgreSQL database named:
+
+```text
+profitability_db
+```
+
+Create a `.env` file inside the backend folder and configure:
+
+```env
+DB_USER=postgres
+DB_PASSWORD=your_password
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=profitability_db
+```
+
+Replace the example password with your local PostgreSQL password.
+
+Never upload the `.env` file to GitHub.
+
+### 4. Start the Backend Server
+
+From the backend directory, run:
+
+```bash
+uvicorn main:app --reload
+```
+
+The backend server will run at:
+
+http://localhost:8000
+
+### 5. Frontend Setup
+
+Open a new terminal.
+
+Navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+The frontend will be available at:
+
+http://localhost:5173
+
+---
+
+## Application Access – Localhost
+
+Once both development servers are running, access the application using these URLs:
+
+| Component | Localhost URL |
 |---|---|
 | Frontend Application | http://localhost:5173 |
-| Backend API | http://localhost:8000 |
-| Backend API Documentation | http://localhost:8000/docs |
+| Backend Server | http://localhost:8000 |
+| API Documentation (Swagger UI) | http://localhost:8000/docs |
+| API OpenAPI Schema | http://localhost:8000/openapi.json |
 
-**Note:** These URLs are accessible only when the respective local development servers are running.
+**Note:** These URLs are accessible only on the local machine while the corresponding servers are running.
+
+---
+
+## API Modules
+
+The backend provides API functionality for:
+
+- Dashboard Summary
+- Project Profitability
+- Client Profitability
+- Service Performance
+- Regional Profitability
+- Sales Pipeline
+- Cost Breakdown
+- Profitability Insights
+- Sales Trends
+
+API endpoints can be explored through FastAPI Swagger documentation.
+
+**Swagger URL:** http://localhost:8000/docs
+
+---
+
+## Database
+
+KeeRa Business Analytics uses PostgreSQL for structured business data management.
+
+The database supports information related to:
+
+- Clients
+- Projects
+- Revenue
+- Expenses
+- Profitability
+- Sales opportunities
+- Cost categories
+
+Database credentials and backup files are excluded from the public repository.
+
+---
+
+## Project Objectives
+
+1. Centralize business performance information.
+2. Improve visibility into project profitability.
+3. Analyze client and service performance.
+4. Identify major cost contributors.
+5. Support financial and operational decision-making.
+6. Provide actionable insights through business analytics.
+7. Improve business planning through data-driven evaluation.
+
+---
+
+## Future Enhancements
+
+- Advanced predictive business analytics.
+- Automated financial reporting.
+- Enhanced data visualization.
+- Advanced financial forecasting.
+- Expanded business intelligence capabilities.
+
+---
+
+## Author
+
+**Avanthika Sathish**
+
+GitHub: [Avanthika-16](https://github.com/Avanthika-16)
+
+Project Repository: [KeeRa Business Analytics](https://github.com/Avanthika-16/KeeRa-Business-Analytics)
+
+---
+
+## License
+
+No separate open-source license has currently been specified for this project.
