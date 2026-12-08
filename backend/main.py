@@ -7,6 +7,7 @@ from fastapi.responses import Response
 from datetime import date, datetime
 import csv
 import io
+import os
 from database import get_db, engine
 
 # ==========================================
@@ -73,16 +74,25 @@ def add_pipeline_stage_column():
 # CORS CONFIGURATION
 # ==========================================
 
+# Keep local development origins and add the deployed frontend domain(s)
+# via FRONTEND_ORIGINS (comma-separated, exact origins; no trailing slash).
+local_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+    "http://localhost:5176",
+    "http://127.0.0.1:5176",
+]
+configured_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("FRONTEND_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-        "http://localhost:5176",
-        "http://127.0.0.1:5176",
-    ],
+    allow_origins=local_origins + configured_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
