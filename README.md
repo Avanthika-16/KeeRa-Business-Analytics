@@ -281,6 +281,46 @@ Once both development servers are running, access the application using these UR
 
 ---
 
+## Deployment (Vercel + Render + Neon)
+
+### 1. Deploy the FastAPI backend on Render
+
+1. Import this GitHub repository in [Render](https://render.com/).
+2. Render detects the root `render.yaml` blueprint and creates the FastAPI web service.
+3. Set these environment variables in the Render service:
+   - `DATABASE_URL`: Neon pooled connection string for the `production` branch.
+   - `JWT_SECRET`: a random secret of at least 32 characters.
+   - `INITIAL_ADMIN_EMAIL`: email for the first administrator.
+   - `INITIAL_ADMIN_PASSWORD`: unique password of at least 12 characters.
+   - `FRONTEND_ORIGINS`: the exact Vercel frontend origin after frontend deployment.
+4. Deploy and check the `/health` endpoint.
+
+The backend's `/health` endpoint is configured as the Render health check.
+
+### 2. Deploy the React frontend on Vercel
+
+1. Import this repository in [Vercel](https://vercel.com/).
+2. Set the Root Directory to `frontend`.
+3. Vercel uses Vite, with Build Command `npm run build` and Output Directory `dist`.
+4. Add the environment variable `VITE_API_BASE_URL` and set it to the deployed Render backend URL (for example, `https://your-api.onrender.com`).
+5. Deploy the frontend.
+
+### 3. Finish CORS configuration
+
+Copy the Vercel deployment origin (without a trailing slash) into Render's
+`FRONTEND_ORIGINS` variable, then redeploy the backend.
+
+### 4. Create the first administrator
+
+On the first backend startup, the authentication module creates the initial
+administrator only when the `users` table is empty and both initial admin
+environment variables are set. Keep the password secret. Changing these
+environment variables later does not reset an existing account.
+
+Do not commit real credentials or `.env` files to GitHub.
+
+---
+
 ## API Modules
 
 The backend provides API functionality for:
